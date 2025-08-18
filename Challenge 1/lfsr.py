@@ -20,17 +20,25 @@ def Crypt(data: bytes, initialValue: int) -> bytes:
 if __name__ == "__main__":
     # Get data input and convert to byte string
     data = input("Enter the data: ")
-    data = str(data)
+    #data = str(data)
     dataLength = len(data)
     print("Data Length: ", dataLength)
-    byte_string = data.encode("utf-8")
+
+    crypt = input("Would you like to encrypt or decrypt the data? Enter 'e' for encrypt or 'd' for decrypt.")
 
     seed = 0x12345678
 
     # Encrypt the data
-    encrypted = Crypt(byte_string, seed)
-    print(encrypted)
+    if crypt == 'e':
+        byte_string = data.encode("utf-8")
+        encrypted = Crypt(byte_string, seed)
+        print("Encrypted:", encrypted)
 
     # Decrypt the data
-    decrypted = Crypt(encrypted, seed)
-    print("Decrypted:", decrypted.decode())
+    if crypt == 'd':
+        by = bytes(data, "utf-8")
+        by = by.decode('unicode_escape').encode('raw_unicode_escape')
+
+        decrypted = Crypt(by, seed)
+
+        print("Decrypted:", decrypted.decode('utf-8'))
