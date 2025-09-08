@@ -21,16 +21,24 @@ if __name__ == "__main__":
     # Get data input and convert to byte string
     data = input("Enter the data: ")
     #data = str(data)
-    data = str(data)
     dataLength = len(data)
-    print(dataLength)
-    byte_string = data.encode('utf-8')
+    print("Data Length: ", dataLength)
+
+    crypt = input("Would you like to encrypt or decrypt the data? Enter 'e' for encrypt or 'd' for decrypt.")
 
     seed = 0x12345678
 
-    encrypted = Crypt(byte_string, seed)
-    print(encrypted)
+    # Encrypt the data
+    if crypt == 'e':
+        byte_string = data.encode("utf-8")
+        encrypted = Crypt(byte_string, seed)
+        print("Encrypted:", encrypted)
 
-    decrypted = Crypt(encrypted, seed)
-    print(decrypted)
-    
+    # Decrypt the data
+    if crypt == 'd':
+        by = bytes(data, "utf-8")
+        by = by.decode('unicode_escape').encode('raw_unicode_escape')
+
+        decrypted = Crypt(by, seed)
+
+        print("Decrypted:", decrypted.decode('utf-8'))
